@@ -1,0 +1,5 @@
+# Cloudflare Pages reads the output folder from here, so the dashboard field can stay empty.
+# The build command still has to be set in the dashboard: node build.mjs
+name = "quizmanweb"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"

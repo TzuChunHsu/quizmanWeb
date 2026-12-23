@@ -16,10 +16,10 @@ node build.mjs --serve   # http://localhost:8000
 | Repository / production branch | `TzuChunHsu/quizmanWeb` / `main` |
 | Framework preset | None |
 | Build command | `node build.mjs` |
-| Build output directory | `dist` |
+| Build output directory | `dist` (also set in `wrangler.toml`) |
 | Custom domain | `quizman.codegi.org` |
 
-Every push to `main` rebuilds the site. The build stops with a message if a link, image or anchor is broken.
+Leave the Root directory field empty. Every push to `main` rebuilds the site. The build stops with a message if a link, image or anchor is broken.
 
 ## Changing things
 
@@ -27,6 +27,7 @@ Every push to `main` rebuilds the site. The build stops with a message if a link
 | --- | --- |
 | App Store / Google Play links, official badges | `stores` in `site.config.mjs` |
 | Taiwan game rating | `ageRating` in `site.config.mjs` |
+| Products, prices, chest odds, minimum systems, whether sales are open | `packs`, `gems`, `odds`, `requirements`, `salesOpen` in `site.config.mjs` |
 | Operator details in the terms | `operator` in `site.config.mjs` |
 | News on the home page | `news` in `site.config.mjs` |
 | Text | `src/pages/zh/*.html` and the same file under `src/pages/en/` |
@@ -52,8 +53,8 @@ property for `codegi.org` covers this subdomain too.
 
 Rules, prices and limits on `how-to-play`, `faq` and `terms` follow `packages/shared/src/config/schema.ts` in the
 `quizman` repository. Retention periods on `privacy` follow `docs/DATA_RETENTION_POLICY.md`. Update both languages when
-those change. When licensed music ships in the app, add its credits to `licenses`.
+those change. Chest odds must equal `rewards.classicV2` in the published release. Music credits on `licenses` follow `apps/mobile/src/lib/music-credits.logic.ts`.
 
 The paths `/r/*`, `/f/*` and `/.well-known/*` are left unused so the app's invite links could move to this domain.
 
-The legal pages are drafts for the owner to review, not legal advice.
+The terms follow 網路連線遊戲服務定型化契約應記載及不得記載事項 (https://law.moda.gov.tw/LawContent.aspx?id=GL000018). The legal pages are drafts for the owner to review, not legal advice.

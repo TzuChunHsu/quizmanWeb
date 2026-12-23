@@ -21,10 +21,43 @@ export default {
   ageRating: null,
 
   /**
-   * Operator details printed in the terms (第 1 節). Empty fields are left out.
-   * Fill these in before opening purchases: Taiwan's online-game contract rules ask for them.
+   * Operator details printed in section 1 of the terms. Taiwan's online-game contract rules ask for all of them. Empty
+   * fields are listed on the page as "to be published before purchases open", so fill them in before that day.
    */
-  operator: { name: '', representative: '', phone: '', address: '', taxId: '' },
+  operator: { name: 'Codegi Studio', representative: '', phone: '', address: '', taxId: '' },
+
+  /** Lowest system versions of the current app build (Expo SDK 58: Expo.podspec and libs.versions.toml). */
+  requirements: { ios: '16.4', android: '7.0' },
+
+  /** Set to true on the day purchases open in both stores. */
+  salesOpen: false,
+
+  /**
+   * Store products, copied from DEFAULT_STORE_PRODUCTS and shop.clubPass in the quizman repository
+   * (packages/shared/src/config/schema.ts). Update this list 30 days before a price goes up.
+   */
+  packs: [
+    { zh: '首儲大禮包', en: 'Starter pack', twd: 33, paid: 150, bonus: 150, limit: 1,
+      extraZh: '3,000 柯基幣、15 靈感、拔河動物「黃金獵犬」、頭像框「冰晶之翼」、稱號「考考你好夥伴」', extraEn: '3,000 corgi coins, 15 sparks, golden retriever, one frame, one title' },
+    { zh: '俱樂部月卡', en: 'Club pass (30 days)', twd: 150, paid: 100, bonus: 200, limit: 0,
+      extraZh: '拔河動物「黑貓」、30 天每日內容（見下方）', extraEn: 'Black cat, 30 days of daily items (listed below)' },
+    { zh: '咖啡廳野餐籃', en: 'Café basket', twd: 100, paid: 200, bonus: 0, limit: 0, extraZh: '2,500 柯基幣、10 靈感', extraEn: '2,500 corgi coins, 10 sparks' },
+    { zh: '夥伴出場包', en: 'Partners pack', twd: 170, paid: 600, bonus: 0, limit: 1, extraZh: '2,000 柯基幣、5 靈感、拔河動物「薩摩耶」「三花貓」', extraEn: '2,000 corgi coins, 5 sparks, Samoyed, calico cat' },
+    { zh: '夜市豐收籃', en: 'Night market basket', twd: 330, paid: 1250, bonus: 350, limit: 1, extraZh: '6,000 柯基幣、20 靈感、拔河動物「大麥町」「哈士奇」「虎斑貓」', extraEn: '6,000 corgi coins, 20 sparks, Dalmatian, husky, tabby cat' },
+    { zh: '皇家典藏箱', en: 'Royal chest', twd: 670, paid: 2700, bonus: 900, limit: 1, extraZh: '10,000 柯基幣、30 靈感、頭像框「赤金海潮」、名牌「銀河沙漏」', extraEn: '10,000 corgi coins, 30 sparks, one legendary frame, one legendary name plate' },
+  ],
+  /** [gems, NT$, bonus on the first purchase] */
+  gems: [[100, 33, 100], [330, 100, 330], [600, 170, 600], [1250, 330, 1250], [2700, 670, 1350], [7200, 1690, 2200], [15000, 3290, 3000]],
+
+  /**
+   * Survival chest odds: [first level, 中文, English, common %, rare %, epic %]. Copied from
+   * infra/directus/classic-v2.example.json. They must equal rewards.classicV2 in the published release.
+   */
+  odds: [
+    [3, '木製', 'Wood', 1.5, 0.1, 0], [6, '白銀', 'Silver', 2, 0.3, 0], [9, '黃金', 'Gold', 3, 0.6, 0.1], [12, '藍寶石', 'Sapphire', 4, 1, 0.2],
+    [18, '紫晶', 'Amethyst', 5, 1.5, 0.3], [24, '紅寶石', 'Ruby', 6, 2, 0.5], [30, '鑽石', 'Diamond', 7, 3, 1], [42, '皇家', 'Royal', 8, 4, 1.5],
+    [51, '傳說', 'Legendary', 10, 5, 2], [60, '王者', 'King', 12, 10, 5],
+  ],
 
   /** Newest first. `href` is optional. */
   news: [

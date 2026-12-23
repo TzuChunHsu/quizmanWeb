@@ -29,10 +29,10 @@ const T = {
   zh: {
     lang: 'zh-Hant', locale: 'zh_TW', other: 'en_US', site: '考考你 QuizMan', base: '/', skip: '跳至主要內容', menu: '主要導覽',
     switchTo: 'English', switchLang: 'en', soon: '即將推出', get: { appStore: '從 App Store 下載', googlePlay: '從 Google Play 下載' }, storeName: { appStore: 'App Store', googlePlay: 'Google Play' },
-    nav: [['/how-to-play/', '玩法'], ['/faq/', '常見問題'], ['/support/', '客服']], cta: '下載遊戲',
+    nav: [['/how-to-play/', '玩法'], ['/products/', '費用'], ['/faq/', '常見問題'], ['/support/', '客服']], cta: '下載遊戲',
     foot: [
       ['遊戲', [['/', '首頁'], ['/how-to-play/', '玩法說明'], ['/faq/', '常見問題'], ['/support/', '客服與回報']]],
-      ['條款', [['/terms/', '使用條款'], ['/terms/#disclaimer', '免責聲明'], ['/privacy/', '隱私權政策'], ['/licenses/', '授權聲明'], ['https://codegi.org/account-deletion/', '刪除帳號與資料']]],
+      ['條款', [['/terms/', '使用條款'], ['/terms/#disclaimer', '免責聲明'], ['/privacy/', '隱私權政策'], ['/products/', '商品、費用與機率'], ['/licenses/', '授權聲明'], ['https://codegi.org/account-deletion/', '刪除帳號與資料']]],
       ['Codegi Studio', [['https://codegi.org/', '工作室官網'], ['https://codegi.org/games/', '其他遊戲'], [`mailto:${cfg.email}`, cfg.email]]],
     ],
     warn: '注意使用時間，避免沉迷；遊戲虛擬情節請勿模仿。', by: 'Codegi Studio 製作', updated: '最後更新',
@@ -42,10 +42,10 @@ const T = {
   en: {
     lang: 'en', locale: 'en_US', other: 'zh_TW', site: 'QuizMan 考考你', base: '/en/', skip: 'Skip to content', menu: 'Main',
     switchTo: '繁體中文', switchLang: 'zh-Hant', soon: 'Coming soon', get: { appStore: 'Download on the App Store', googlePlay: 'Get it on Google Play' }, storeName: { appStore: 'App Store', googlePlay: 'Google Play' },
-    nav: [['/en/how-to-play/', 'How to play'], ['/en/faq/', 'FAQ'], ['/en/support/', 'Support']], cta: 'Get the app',
+    nav: [['/en/how-to-play/', 'How to play'], ['/en/products/', 'Prices'], ['/en/faq/', 'FAQ'], ['/en/support/', 'Support']], cta: 'Get the app',
     foot: [
       ['Game', [['/en/', 'Home'], ['/en/how-to-play/', 'How to play'], ['/en/faq/', 'FAQ'], ['/en/support/', 'Support']]],
-      ['Legal', [['/en/terms/', 'Terms of use'], ['/en/terms/#disclaimer', 'Disclaimer'], ['/en/privacy/', 'Privacy policy'], ['/en/licenses/', 'Licences'], ['https://codegi.org/en/account-deletion/', 'Delete account and data']]],
+      ['Legal', [['/en/terms/', 'Terms of use'], ['/en/terms/#disclaimer', 'Disclaimer'], ['/en/privacy/', 'Privacy policy'], ['/en/products/', 'Products, prices and odds'], ['/en/licenses/', 'Licences'], ['https://codegi.org/en/account-deletion/', 'Delete account and data']]],
       ['Codegi Studio', [['https://codegi.org/en/', 'Studio site'], ['https://codegi.org/en/games/', 'Other games'], [`mailto:${cfg.email}`, cfg.email]]],
     ],
     warn: 'Mind your playing time. Do not imitate anything shown in the game.', by: 'Made by Codegi Studio', updated: 'Last updated',
@@ -70,9 +70,41 @@ const stores = (l) => {
 const news = (l) => `<ul class="news">${cfg.news
   .map((n) => `<li><time datetime="${n.date}">${n.date}</time><div><h3>${n[l].href ? `<a href="${n[l].href}">${esc(n[l].title)}</a>` : esc(n[l].title)}</h3><p>${esc(n[l].body)}</p></div></li>`)
   .join('')}</ul>`;
+const zhen = (l, zh, en) => (l === 'zh' ? zh : en);
+const table = (head, rows) =>
+  `<div class="scroll"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows
+    .map(([h, ...c]) => `<tr><th scope="row">${h}</th>${c.map((x, i) => `<td${head.length > 2 ? ` data-l="${head[i + 1]}${zhen(l0, '：', ': ')}"` : ''}>${x}</td>`).join('')}</tr>`)
+    .join('')}</tbody></table></div>`;
+let l0 = 'zh';
+const n = (x) => x.toLocaleString('en-US');
 const operator = (l) => {
-  const rows = Object.entries(cfg.operator).filter(([, v]) => v);
-  return rows.length ? `<ul>${rows.map(([k, v]) => `<li>${T[l].op[k]}：${esc(v)}</li>`).join('')}</ul>` : '';
+  const o = cfg.operator;
+  const open = Object.keys(o).filter((k) => !o[k]).map((k) => T[l].op[k]);
+  return table([zhen(l, '項目', 'Item'), zhen(l, '業者資料', 'Operator')], [
+    ...Object.keys(o).filter((k) => o[k]).map((k) => [T[l].op[k], esc(o[k])]),
+    [zhen(l, '網址', 'Website'), 'quizman.codegi.org'],
+    [zhen(l, '電子郵件', 'Email'), `<a href="mailto:${cfg.email}">${cfg.email}</a>`],
+    ...(open.length ? [[open.join(zhen(l, '、', ', ')), zhen(l, '開放儲值前公布在這裡', 'Published here before purchases open')]] : []),
+  ]);
+};
+const facts = {
+  rating: (l) => (cfg.ageRating ? esc(cfg.ageRating[l]) : zhen(l, '上架時公布級別與適合年齡', 'Level and suitable ages will be published at release')),
+  sales: (l) => (cfg.salesOpen ? zhen(l, '已開放', 'Open') : zhen(l, '尚未開放。以下是預定內容，上架時以 App 內顯示的為準', 'Not open yet. The lists below are planned contents; the app is final at release')),
+  minIos: () => cfg.requirements.ios,
+  minAndroid: () => cfg.requirements.android,
+  packs: (l) => table(
+    [zhen(l, '商品', 'Product'), zhen(l, '參考價', 'Reference price'), zhen(l, '付費汪鑽', 'Paid gems'), zhen(l, '加贈汪鑽', 'Bonus gems'), zhen(l, '其他內容', 'Also includes'), zhen(l, '限購', 'Limit')],
+    cfg.packs.map((p) => [p[l], `NT$${n(p.twd)}`, n(p.paid), n(p.bonus), zhen(l, p.extraZh, p.extraEn), p.limit ? zhen(l, `每個帳號 ${p.limit} 次`, `${p.limit} per account`) : zhen(l, '不限', 'None')])),
+  gems: (l) => table(
+    [zhen(l, '付費汪鑽', 'Paid gems'), zhen(l, '參考價', 'Reference price'), zhen(l, '第一次購買加贈', 'First-purchase bonus')],
+    cfg.gems.map(([g, twd, b]) => [n(g), `NT$${n(twd)}`, n(b)])),
+  odds: (l) => table(
+    [zhen(l, '寶箱', 'Chest'), zhen(l, '通過關卡', 'Levels cleared'), zhen(l, '普通', 'Common'), zhen(l, '稀有', 'Rare'), zhen(l, '史詩', 'Epic'), zhen(l, '沒有外觀', 'No cosmetic')],
+    cfg.odds.map(([from, zh, en, c, r, e], i) => {
+      const next = cfg.odds[i + 1]?.[0];
+      const last = next ? next - 3 : from;
+      return [zhen(l, zh, en), last > from ? zhen(l, `${from} 到 ${last} 關`, `${from} to ${last}`) : zhen(l, `${from} 關`, `${from}`), `${c}%`, `${r}%`, `${e}%`, `${+(100 - c - r - e).toFixed(2)}%`];
+    })),
 };
 
 const pagePath = (l, slug) => T[l].base + (slug === 'index' ? '' : `${slug}/`);
@@ -105,8 +137,10 @@ function render(l, slug, src) {
   if (!m) throw new Error(`${l}/${slug}: missing header comment`);
   const meta = Object.fromEntries(m[1].split('\n').map((x) => [x.slice(0, x.indexOf(':')), x.slice(x.indexOf(':') + 1).trim()]));
   const t = T[l];
+  l0 = l;
   let body = src.slice(m[0].length)
     .replaceAll('{{stores}}', stores(l)).replaceAll('{{news}}', news(l)).replaceAll('{{operator}}', operator(l))
+    .replace(/\{\{(rating|sales|minIos|minAndroid|packs|gems|odds)\}\}/g, (_, k) => facts[k](l))
     .replaceAll('{{updated}}', `${t.updated}${l === 'zh' ? '：' : ': '}${cfg.legalUpdated}`);
   if (meta.paper) {
     const toc = [...body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map(([, id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('');
@@ -195,7 +229,7 @@ for (const l of LANGS)
     writeFileSync(join(dir, 'index.html'), html);
   }
 
-const order = ['index', 'how-to-play', 'faq', 'support', 'terms', 'privacy', 'licenses'];
+const order = ['index', 'how-to-play', 'products', 'faq', 'support', 'terms', 'privacy', 'licenses'];
 for (const s of slugs) if (s !== '404' && (!order.includes(s) || !lastmod[s])) throw new Error(`Add "${s}" to the sitemap order and src/lastmod.json`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

@@ -214,6 +214,7 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.
 th, td { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--seam); }
 .paper th, .paper td { border-color: var(--paper-line); }
 thead th { font-family: var(--display); font-weight: 400; color: var(--lamp); }
+.paper td:last-child > a:only-child { white-space: nowrap; }
 .paper thead th { color: var(--pen); border-bottom: 2px solid var(--pen); }
 tbody th { font-weight: 700; min-width: 7em; }
 
@@ -235,6 +236,17 @@ tbody th { font-weight: 700; min-width: 7em; }
 .group { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; padding: 30px 0; }
 .group h2 { font-size: 26px; padding-top: 14px; }
 .tail { padding-bottom: 90px; }
+.help { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; padding: 34px 0; border-top: 1px solid var(--seam); margin-top: 0; }
+.jump + .help { margin-top: 34px; }
+.help h2 { font-size: 26px; }
+.help p, .help li { max-width: 42em; color: var(--soft); }
+.help strong { color: var(--ink); }
+.help p + p, .help ol + p, .help p + ol { margin-top: 12px; }
+.help ol, .help ul { margin: 0; padding-left: 1.4em; }
+.help ol { counter-reset: step; list-style: none; padding: 0; }
+.help ol li { counter-increment: step; position: relative; padding: 5px 0 9px 46px; }
+.help ol li::before { content: counter(step); position: absolute; left: 0; top: 3px; width: 32px; height: 32px; border-radius: 10px; background: var(--card); border: 1px solid var(--edge); color: var(--gold); font: 400 17px/30px var(--display); text-align: center; }
+.before .rules div { grid-template-columns: 11em 1fr; }
 .host { display: grid; grid-template-columns: 220px 1fr; gap: 44px; align-items: center; padding: 8px 0 44px; }
 .host p { margin: 10px 0 20px; color: var(--soft); }
 .lost { text-align: center; padding: 72px 0 110px; }
@@ -261,8 +273,9 @@ tbody th { font-weight: 700; min-width: 7em; }
   .poster { grid-column: span 2; }
   .poster:nth-child(n + 5) { grid-column: span 3; }
   .poster:nth-child(n + 5) img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
-  .legal, .group { grid-template-columns: 1fr; }
+  .legal, .group, .help { grid-template-columns: 1fr; }
   .group { gap: 6px; }
+  .help { gap: 14px; }
   .toc { position: static; max-height: none; margin-bottom: 26px; }
   .toc ol { columns: 2; }
   .cols { grid-template-columns: 1fr 1fr; }
@@ -272,7 +285,7 @@ tbody th { font-weight: 700; min-width: 7em; }
   .bar { flex-wrap: wrap; gap: 0 16px; padding: 10px 0 8px; }
   .mark img { width: 98px; }
   .bar .key { margin-left: auto; }
-  .bar nav { order: 3; width: 100%; margin: 0; gap: 20px; font-size: 15px; }
+  .bar nav { order: 3; width: 100%; margin: 0; gap: 16px; font-size: 15px; }
   .bar nav a { padding: 8px 0; }
   .bar .lang { margin-left: auto; }
   html { scroll-padding-top: 120px; }
@@ -302,14 +315,14 @@ tbody th { font-weight: 700; min-width: 7em; }
   .walk .card { padding: 26px 22px; }
   .mode { grid-template-columns: 1fr; gap: 24px; }
   .mode > img { aspect-ratio: 16 / 10; object-position: 50% 26%; }
-  .rules div { grid-template-columns: 1fr; gap: 0; }
+  .rules div, .before .rules div { grid-template-columns: 1fr; gap: 0; }
   .purse, .host { grid-template-columns: 1fr; gap: 24px; }
   .host img { width: 150px; }
   .toc ol { columns: 1; }
   .prose thead { display: none; }
   .prose tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--paper-line); }
   .prose th, .prose td { display: block; padding: 0; border: 0; }
-  .prose td[data-l] { margin-top: 4px; color: var(--pen-soft); }
+  .prose td[data-l] { margin-top: 2px; color: var(--pen-soft); }
   .prose td[data-l]::before { content: attr(data-l); font-weight: 700; }
   .cols { gap: 28px 20px; }
   .who { grid-column: 1 / -1; }
