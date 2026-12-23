@@ -149,6 +149,7 @@ function render(l, slug, src) {
     });
     body = `<div class="wrap legal"><header class="pagehead"><h1>${meta.h1}</h1><p class="lead">${meta.lead}</p><p class="when">${t.updated}${l === 'zh' ? '：' : ': '}${cfg.legalUpdated}</p></header>
 <nav class="toc" aria-label="${l === 'zh' ? '本頁目錄' : 'On this page'}"><ol>${toc}</ol></nav>
+<details class="toc-m"><summary>${l === 'zh' ? '本頁目錄' : 'On this page'}</summary><ol>${toc}</ol></details>
 <article class="paper prose">${body}</article></div>`;
   }
   if (/\{\{/.test(body)) throw new Error(`${l}/${slug}: unknown {{token}}`);
@@ -193,8 +194,9 @@ ${slug === 'index' ? `<script src="${asset('/assets/quiz.js')}" defer></script>`
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap bar">
 <a class="mark" href="${t.base}"><img src="/assets/brand/wordmark.webp" alt="${t.site}" width="872" height="336"></a>
-<nav aria-label="${t.menu}">${t.nav.map(([h, n]) => `<a href="${h}"${cur(h)}>${n}</a>`).join('')}<a class="lang" href="${is404 ? T[l === 'zh' ? 'en' : 'zh'].base : other}" lang="${t.switchLang}" hreflang="${t.switchLang}">${t.switchTo}</a></nav>
 <a class="key small" href="${t.base}#download">${t.cta}</a>
+<button class="menu-btn" type="button" popovertarget="menu">${l === 'zh' ? '選單' : 'Menu'}</button>
+<nav id="menu" aria-label="${t.menu}" popover>${t.nav.map(([h, n]) => `<a href="${h}"${cur(h)}>${n}</a>`).join('')}<a class="lang" href="${is404 ? T[l === 'zh' ? 'en' : 'zh'].base : other}" lang="${t.switchLang}" hreflang="${t.switchLang}">${t.switchTo}</a></nav>
 </div></header>
 <main id="main">
 ${body}
