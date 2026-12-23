@@ -1,0 +1,114 @@
+<!--
+title: 考考你 QuizMan｜知識問答對戰 App：選擇題、打字快答、排位與好友房
+description: 考考你是台灣製作的知識問答遊戲。一個人闖關、挑戰主題、一對一排位，或開房間跟最多 12 人搶答。免費遊玩，iOS 與 Android 即將推出。
+-->
+<section class="stage"><div class="wrap">
+<div>
+<h1>讓我考考你！</h1>
+<p class="lead">考考你是一款知識問答對戰遊戲。一個人闖關、跟陌生人排位，或是開房間把朋友全部考倒。</p>
+{{stores}}
+<p class="hint">免費遊玩，不用註冊就能開始。</p>
+</div>
+<div class="quiz" id="quiz" role="group" aria-label="試玩五題">
+<img class="peek" src="/assets/art/corgi-peek.webp" alt="" width="384" height="384">
+<div class="q-card"><span class="q-num">第 1 / 5 題</span><p class="q-text" aria-live="polite">台灣最高的山是哪一座？</p></div>
+<div class="q-bar" aria-hidden="true"><i></i></div>
+<div class="q-opts"><button type="button" data-k="A"><span>雪山</span></button><button type="button" data-k="B"><span>玉山</span></button><button type="button" data-k="C"><span>合歡山</span></button><button type="button" data-k="D"><span>阿里山</span></button></div>
+<div class="q-foot"><p class="q-note" role="status"></p><button type="button" class="key small q-next" hidden>下一題</button></div>
+<noscript><p>答案是 B，玉山。想試玩五題，請開啟瀏覽器的 JavaScript。</p></noscript>
+</div>
+</div></section>
+
+<section class="block" id="modes"><div class="wrap">
+<h2>六種上台的方式</h2>
+<p class="lead">等公車玩十題，聚餐開一間房，睡前再打一場排位。</p>
+<div class="lobby">
+<a class="poster wide" href="/how-to-play/#classic"><img src="/assets/art/classic.webp" alt="" width="1200" height="600" loading="lazy"><div><h3>經典闖關</h3><p>想輕鬆就玩經典十題，答錯也能繼續。想拚紀錄就玩生存挑戰，三條命，越後面題目越難。</p></div></a>
+<a class="poster" href="/how-to-play/#topic"><img src="/assets/art/topic.webp" alt="" width="384" height="512" loading="lazy"><div><h3>主題挑戰</h3><p>挑你最懂的主題，十題拚三顆星。</p></div></a>
+<a class="poster" href="/how-to-play/#ranked"><img src="/assets/art/ranked.webp" alt="" width="384" height="512" loading="lazy"><div><h3>排位競技</h3><p>一對一同時作答，從銅牌打到傳奇。</p></div></a>
+<a class="poster" href="/how-to-play/#duel"><img src="/assets/art/duel.webp" alt="" width="384" height="512" loading="lazy"><div><h3>極限攻防</h3><p>兩個人各一座鐘，答對才換對手倒數。</p></div></a>
+<a class="poster" href="/how-to-play/#friends"><img src="/assets/art/friends.webp" alt="" width="384" height="512" loading="lazy"><div><h3>好友房</h3><p>輸入房號就進場，2 到 12 人一起搶答。</p></div></a>
+<a class="poster" href="/how-to-play/#survival"><img src="/assets/art/survival.webp" alt="" width="384" height="512" loading="lazy"><div><h3>逛三園</h3><p>輪流說出同一類的東西，說不出來就出局。</p></div></a>
+</div>
+</div></section>
+
+<section class="screens block"><div class="wrap"><h2>遊戲長這樣</h2></div>
+<div class="reel" tabindex="0" role="region" aria-label="遊戲畫面">
+<figure><img src="/assets/screens/question.webp" alt="答題畫面：題目卡片下有四個選項，答對的選項亮起綠色" width="540" height="1169" loading="lazy"><figcaption>題目放大在正中間，送出馬上知道對錯</figcaption></figure>
+<figure><img src="/assets/screens/home.webp" alt="首頁：開始闖關按鈕，以及主題挑戰、排位競技、好友房三個入口" width="540" height="1169" loading="lazy"><figcaption>打開就能開始闖關</figcaption></figure>
+<figure><img src="/assets/screens/classic.webp" alt="經典闖關：選擇經典十題或生存挑戰，以及選擇題或打字快答" width="540" height="1169" loading="lazy"><figcaption>選擇題或打字快答，開局前自己選</figcaption></figure>
+<figure><img src="/assets/screens/topics.webp" alt="主題列表：台灣美食、你有多懂台灣、地理、科學冷知識" width="540" height="1169" loading="lazy"><figcaption>找一個你敢說自己很懂的主題</figcaption></figure>
+<figure><img src="/assets/screens/ranked.webp" alt="排位擂台：選擇題與極限攻防兩種" width="540" height="1169" loading="lazy"><figcaption>兩種擂台，各自計分、各自排行</figcaption></figure>
+<figure><img src="/assets/screens/room.webp" alt="好友房設定：玩法、作答方式、題數、每題時間與人數" width="540" height="1169" loading="lazy"><figcaption>題數、時間、人數都由房主決定</figcaption></figure>
+<figure><img src="/assets/screens/profile.webp" alt="玩家中心：名片、造型衣櫃、升級獎勵" width="540" height="1169" loading="lazy"><figcaption>名片、衣櫃和升級獎勵</figcaption></figure>
+</div>
+<div class="wrap"><p class="lead">畫面取自開發中的版本，上架時可能略有不同。</p></div>
+</section>
+
+<section class="block"><div class="wrap duel">
+<img src="/assets/art/duel-clocks.webp" alt="兩隻柯基隔著兩座計時鐘對峙" width="1200" height="667" loading="lazy">
+<div>
+<h2><span class="nb">極限攻防：</span><span class="nb">你的時間正在流</span></h2>
+<p class="lead">看圖或看字，打字或用說的回答。輪到你的時候，只有你的鐘在走。</p>
+<dl class="rules">
+<div><dt>答對</dt><dd>你的鐘停下，換對手開始倒數</dd></div>
+<div><dt>答錯</dt><dd>扣 2 秒，同一題繼續答</dd></div>
+<div><dt>跳過</dt><dd>扣 4 秒，換一題</dd></div>
+<div><dt>時間歸零</dt><dd>輸掉這一盤，三盤兩勝</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="over"><h2>從銅牌一路爬到傳奇</h2><p class="lead">每季 60 天。贏了往上，輸了往下，季末依你到過的最高段位領獎。</p></div>
+<ol class="climb">
+<li><img src="/assets/ranks/bronze.webp" alt="" width="200" height="200" loading="lazy"><span>銅牌</span></li>
+<li><img src="/assets/ranks/silver.webp" alt="" width="200" height="200" loading="lazy"><span>銀牌</span></li>
+<li><img src="/assets/ranks/gold.webp" alt="" width="200" height="200" loading="lazy"><span>金牌</span></li>
+<li><img src="/assets/ranks/platinum.webp" alt="" width="200" height="200" loading="lazy"><span>白金</span></li>
+<li><img src="/assets/ranks/diamond.webp" alt="" width="200" height="200" loading="lazy"><span>鑽石</span></li>
+<li><img src="/assets/ranks/master.webp" alt="" width="200" height="200" loading="lazy"><span>大師</span></li>
+<li><img src="/assets/ranks/grandmaster.webp" alt="" width="200" height="200" loading="lazy"><span>宗師</span></li>
+<li><img src="/assets/ranks/legend.webp" alt="" width="200" height="200" loading="lazy"><span>傳奇</span></li>
+</ol>
+</div></section>
+
+<section class="block">
+<div class="wrap"><h2>帶誰上場，你決定</h2><p class="lead">一對一對戰的比分是一場拔河，拉繩子的是你選的動物。頭像、頭像框、名牌、稱號和答題特效也都能換。</p></div>
+<div class="parade"><ul aria-label="部分拔河動物">
+<li><img src="/assets/pets/pangolin.webp" alt="穿山甲" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/husky.webp" alt="哈士奇" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/cat-orange.webp" alt="橘貓" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/formosan.webp" alt="台灣犬" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/capybara.webp" alt="水豚" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/black-bear.webp" alt="台灣黑熊" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/shiba.webp" alt="柴犬" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/leopard-cat.webp" alt="石虎" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/otter.webp" alt="水獺" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/red-panda.webp" alt="小貓熊" width="224" height="224" loading="lazy"></li>
+</ul></div>
+</section>
+
+<section class="block" id="fair"><div class="wrap"><div class="paper receipt">
+<h2>花錢這件事，先講清楚</h2>
+<p>考考你可以完全免費玩。儲值是一次性購買，不會自動續訂，實際金額以 App Store 或 Google Play 顯示的為準。</p>
+<div><h3>花錢買得到</h3><ul><li>汪鑽，用來換造型、復活和補靈感</li><li>內容固定的禮包，購買前就看得到裡面有什麼</li><li>30 天俱樂部月卡，到期就結束</li></ul></div>
+<div><h3>花錢買不到</h3><ul><li>更高的分數</li><li>更多的作答時間</li><li>比較好打的排位對手</li><li>經典排行榜的名次：復活過的局不上榜</li></ul></div>
+<p>廣告只有「看完領獎勵」一種，不看也能玩，答題中不會跳廣告。詳見<a href="/terms/#money">使用條款</a>與<a href="/privacy/#ads">隱私權政策</a>。</p>
+</div></div></section>
+
+<section class="block"><div class="wrap duo">
+<div><h2>最新消息</h2>{{news}}</div>
+<div><h2>常見問題</h2>
+<details><summary>什麼時候可以下載？</summary><p>iOS 和 Android 版正在準備上架，日期還沒定。開放後，這一頁的按鈕會直接連到商店。</p></details>
+<details><summary>一定要登入嗎？</summary><p>不用，訪客就能玩經典闖關、主題挑戰和好友房。排位、排行榜和儲值需要先綁定 Google、Facebook 或 Apple 帳號。</p></details>
+<details><summary>訪客換手機，進度會不見嗎？</summary><p>會。訪客進度跟著那支手機，解除安裝或換手機就找不回來。綁定帳號後，換手機登入就能接著玩。</p></details>
+<details><summary>打錯字算錯嗎？</summary><p>題目會收錄常見的別名、簡稱和異體字。極限攻防只要答案裡有關鍵字就算對，例如「台北101」和「101 大樓」都可以。</p></details>
+<a class="more" href="/faq/">看全部問題</a></div>
+</div></section>
+
+<section class="walk" id="download"><div class="wrap"><div class="card">
+<h2>燈亮了，換你上台</h2>
+<p class="lead">iOS 與 Android 版準備上架中。</p>
+{{stores}}
+</div></div></section>

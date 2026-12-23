@@ -1,0 +1,114 @@
+<!--
+title: QuizMan 考考你 | Trivia battle game: ranked quiz duels and friend rooms
+description: QuizMan 考考你 is a trivia battle game made in Taiwan. Climb solo, clear topics, duel in ranked, or open a room for up to 12 friends. Free to play in Traditional Chinese, coming soon to iOS and Android.
+-->
+<section class="stage"><div class="wrap">
+<div>
+<h1>Let me quiz you!</h1>
+<p class="lead">QuizMan is a trivia battle game. Climb on your own, face strangers in ranked, or open a room and stump all your friends.</p>
+{{stores}}
+<p class="hint">Free to play, no sign-up needed to start. The game is in Traditional Chinese.</p>
+</div>
+<div class="quiz" id="quiz" role="group" aria-label="Try five questions">
+<img class="peek" src="/assets/art/corgi-peek.webp" alt="" width="384" height="384">
+<div class="q-card"><span class="q-num">Question 1 / 5</span><p class="q-text" aria-live="polite">What is the highest mountain in Taiwan?</p></div>
+<div class="q-bar" aria-hidden="true"><i></i></div>
+<div class="q-opts"><button type="button" data-k="A"><span>Snow Mountain</span></button><button type="button" data-k="B"><span>Yushan</span></button><button type="button" data-k="C"><span>Hehuanshan</span></button><button type="button" data-k="D"><span>Alishan</span></button></div>
+<div class="q-foot"><p class="q-note" role="status"></p><button type="button" class="key small q-next" hidden>Next question</button></div>
+<noscript><p>The answer is B, Yushan. Turn on JavaScript to try all five questions.</p></noscript>
+</div>
+</div></section>
+
+<section class="block" id="modes"><div class="wrap">
+<h2>Six ways to take the stage</h2>
+<p class="lead">Ten questions at the bus stop, a room at dinner, one more ranked match before bed.</p>
+<div class="lobby">
+<a class="poster wide" href="/en/how-to-play/#classic"><img src="/assets/art/classic.webp" alt="" width="1200" height="600" loading="lazy"><div><h3>Classic</h3><p>Play Classic Ten to relax: a wrong answer never stops you. Play Survival for the record: three lives, and it keeps getting harder.</p></div></a>
+<a class="poster" href="/en/how-to-play/#topic"><img src="/assets/art/topic.webp" alt="" width="384" height="512" loading="lazy"><div><h3>Topics</h3><p>Pick what you know best. Ten questions, three stars.</p></div></a>
+<a class="poster" href="/en/how-to-play/#ranked"><img src="/assets/art/ranked.webp" alt="" width="384" height="512" loading="lazy"><div><h3>Ranked</h3><p>One on one, same question, same moment. Bronze to Legend.</p></div></a>
+<a class="poster" href="/en/how-to-play/#duel"><img src="/assets/art/duel.webp" alt="" width="384" height="512" loading="lazy"><div><h3>Clock Duel</h3><p>Each player has a clock. Only a right answer stops yours.</p></div></a>
+<a class="poster" href="/en/how-to-play/#friends"><img src="/assets/art/friends.webp" alt="" width="384" height="512" loading="lazy"><div><h3>Friend room</h3><p>Share a room code and play with 2 to 12 people.</p></div></a>
+<a class="poster" href="/en/how-to-play/#survival"><img src="/assets/art/survival.webp" alt="" width="384" height="512" loading="lazy"><div><h3>Name It</h3><p>Take turns naming things in one category. Run dry and you are out.</p></div></a>
+</div>
+</div></section>
+
+<section class="screens block"><div class="wrap"><h2>What it looks like</h2></div>
+<div class="reel" tabindex="0" role="region" aria-label="Screenshots">
+<figure><img src="/assets/screens/question.webp" alt="Question screen: a large question card with four answers, the right one lit green" width="540" height="1169" loading="lazy"><figcaption>One big question, an instant verdict</figcaption></figure>
+<figure><img src="/assets/screens/home.webp" alt="Home screen with the start button and entries for topics, ranked and friend rooms" width="540" height="1169" loading="lazy"><figcaption>Open the app and start climbing</figcaption></figure>
+<figure><img src="/assets/screens/classic.webp" alt="Classic: choose Classic Ten or Survival, multiple choice or typing" width="540" height="1169" loading="lazy"><figcaption>Choose or type, decided before you start</figcaption></figure>
+<figure><img src="/assets/screens/topics.webp" alt="Topic list: Taiwanese food, Taiwan, geography, science" width="540" height="1169" loading="lazy"><figcaption>Find the topic you claim to know</figcaption></figure>
+<figure><img src="/assets/screens/ranked.webp" alt="Ranked arenas: multiple choice and clock duel" width="540" height="1169" loading="lazy"><figcaption>Two arenas, each with its own rating</figcaption></figure>
+<figure><img src="/assets/screens/room.webp" alt="Friend room settings: game, answer mode, number of questions, time and players" width="540" height="1169" loading="lazy"><figcaption>The host sets questions, time and seats</figcaption></figure>
+<figure><img src="/assets/screens/profile.webp" alt="Player page: name card, wardrobe and level rewards" width="540" height="1169" loading="lazy"><figcaption>Name card, wardrobe and level rewards</figcaption></figure>
+</div>
+<div class="wrap"><p class="lead">Taken from a development build. The released app may differ slightly.</p></div>
+</section>
+
+<section class="block"><div class="wrap duel">
+<img src="/assets/art/duel-clocks.webp" alt="Two corgis face each other across a pair of clocks" width="1200" height="667" loading="lazy">
+<div>
+<h2>Clock Duel: your time is running</h2>
+<p class="lead">Look at a picture or a line of text, then type or say the answer. On your turn, only your clock moves.</p>
+<dl class="rules">
+<div><dt>Right</dt><dd>Your clock stops and your opponent’s starts</dd></div>
+<div><dt>Wrong</dt><dd>Lose 2 seconds and keep trying the same question</dd></div>
+<div><dt>Skip</dt><dd>Lose 4 seconds and get a new question</dd></div>
+<div><dt>Out of time</dt><dd>You lose the round. Best of three wins</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+<div class="over"><h2>Climb from Bronze to Legend</h2><p class="lead">A season lasts 60 days. Win to go up, lose and you go down. Season rewards follow the highest rank you reached.</p></div>
+<ol class="climb">
+<li><img src="/assets/ranks/bronze.webp" alt="" width="200" height="200" loading="lazy"><span>Bronze</span></li>
+<li><img src="/assets/ranks/silver.webp" alt="" width="200" height="200" loading="lazy"><span>Silver</span></li>
+<li><img src="/assets/ranks/gold.webp" alt="" width="200" height="200" loading="lazy"><span>Gold</span></li>
+<li><img src="/assets/ranks/platinum.webp" alt="" width="200" height="200" loading="lazy"><span>Platinum</span></li>
+<li><img src="/assets/ranks/diamond.webp" alt="" width="200" height="200" loading="lazy"><span>Diamond</span></li>
+<li><img src="/assets/ranks/master.webp" alt="" width="200" height="200" loading="lazy"><span>Master</span></li>
+<li><img src="/assets/ranks/grandmaster.webp" alt="" width="200" height="200" loading="lazy"><span>Grandmaster</span></li>
+<li><img src="/assets/ranks/legend.webp" alt="" width="200" height="200" loading="lazy"><span>Legend</span></li>
+</ol>
+</div></section>
+
+<section class="block">
+<div class="wrap"><h2>Choose who pulls for you</h2><p class="lead">In one-on-one matches the score is a tug of war, and your animal is on the rope. Avatars, frames, name plates, titles and answer effects can change too.</p></div>
+<div class="parade"><ul aria-label="Some of the tug-of-war animals">
+<li><img src="/assets/pets/pangolin.webp" alt="Pangolin" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/husky.webp" alt="Husky" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/cat-orange.webp" alt="Orange cat" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/formosan.webp" alt="Formosan dog" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/capybara.webp" alt="Capybara" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/black-bear.webp" alt="Formosan black bear" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/shiba.webp" alt="Shiba Inu" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/leopard-cat.webp" alt="Leopard cat" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/otter.webp" alt="Otter" width="224" height="224" loading="lazy"></li>
+<li><img src="/assets/pets/red-panda.webp" alt="Red panda" width="224" height="224" loading="lazy"></li>
+</ul></div>
+</section>
+
+<section class="block" id="fair"><div class="wrap"><div class="paper receipt">
+<h2>About money, up front</h2>
+<p>You can play QuizMan entirely for free. Purchases are one-time and never renew. The App Store or Google Play shows the final price.</p>
+<div><h3>Money can buy</h3><ul><li>Gems (汪鑽), spent on looks, revives and play energy</li><li>Packs with fixed contents, shown before you pay</li><li>A 30-day club pass that simply ends</li></ul></div>
+<div><h3>Money cannot buy</h3><ul><li>A higher score</li><li>More time to answer</li><li>Easier ranked opponents</li><li>A place on the Classic leaderboard: revived runs are not listed</li></ul></div>
+<p>The only ads are ones you choose to watch for a reward. No ad appears while you answer. See the <a href="/en/terms/#money">terms</a> and <a href="/en/privacy/#ads">privacy policy</a>.</p>
+</div></div></section>
+
+<section class="block"><div class="wrap duo">
+<div><h2>News</h2>{{news}}</div>
+<div><h2>Questions</h2>
+<details><summary>When can I download it?</summary><p>The iOS and Android versions are being prepared for release and there is no date yet. The buttons on this page will link to the stores once it is out.</p></details>
+<details><summary>Do I have to sign in?</summary><p>No. Guests can play Classic, Topics and friend rooms. Ranked, leaderboards and purchases need a linked Google, Facebook or Apple account.</p></details>
+<details><summary>Do guests lose progress on a new phone?</summary><p>Yes. Guest progress stays on that phone and cannot be recovered after you uninstall or switch. Link an account to carry it over.</p></details>
+<details><summary>Is a typo a wrong answer?</summary><p>Questions accept common aliases, short forms and variant characters. In Clock Duel an answer counts when it contains the key word.</p></details>
+<a class="more" href="/en/faq/">See all questions</a></div>
+</div></section>
+
+<section class="walk" id="download"><div class="wrap"><div class="card">
+<h2>The lights are on. Your turn.</h2>
+<p class="lead">The iOS and Android versions are being prepared for release.</p>
+{{stores}}
+</div></div></section>
