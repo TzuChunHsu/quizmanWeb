@@ -37,7 +37,7 @@ const T = {
     ],
     warn: '注意使用時間，避免沉迷；遊戲虛擬情節請勿模仿。', by: 'Codegi Studio 製作', updated: '最後更新',
     marks: 'App Store 是 Apple Inc. 的服務標章；Google Play 是 Google LLC 的商標。',
-    op: { name: '業者名稱', representative: '代表人', phone: '電話', address: '營業所', taxId: '統一編號' },
+    op: { name: '業者名稱', form: '性質', representative: '代表人', phone: '電話', address: '營業所', taxId: '統一編號' },
   },
   en: {
     lang: 'en', locale: 'en_US', other: 'zh_TW', site: 'QuizMan 考考你', base: '/en/', skip: 'Skip to content', menu: 'Main',
@@ -50,7 +50,7 @@ const T = {
     ],
     warn: 'Mind your playing time. Do not imitate anything shown in the game.', by: 'Made by Codegi Studio', updated: 'Last updated',
     marks: 'App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.',
-    op: { name: 'Operator', representative: 'Representative', phone: 'Phone', address: 'Place of business', taxId: 'Business ID' },
+    op: { name: 'Operator', form: 'Type', representative: 'Representative', phone: 'Phone', address: 'Place of business', taxId: 'Business ID' },
   },
 };
 
@@ -79,12 +79,10 @@ let l0 = 'zh';
 const n = (x) => x.toLocaleString('en-US');
 const operator = (l) => {
   const o = cfg.operator;
-  const open = Object.keys(o).filter((k) => !o[k]).map((k) => T[l].op[k]);
   return table([zhen(l, '項目', 'Item'), zhen(l, '業者資料', 'Operator')], [
-    ...Object.keys(o).filter((k) => o[k]).map((k) => [T[l].op[k], esc(o[k])]),
+    ...Object.keys(o).filter((k) => o[k]).map((k) => [T[l].op[k], esc(o[k][l] ?? o[k])]),
     [zhen(l, '網址', 'Website'), 'quizman.codegi.org'],
-    [zhen(l, '電子郵件', 'Email'), `<a href="mailto:${cfg.email}">${cfg.email}</a>`],
-    ...(open.length ? [[open.join(zhen(l, '、', ', ')), zhen(l, '開放儲值前公布在這裡', 'Published here before purchases open')]] : []),
+    [zhen(l, '客服聯絡', 'Support'), `<a href="mailto:${cfg.email}">${cfg.email}</a>`],
   ]);
 };
 const facts = {

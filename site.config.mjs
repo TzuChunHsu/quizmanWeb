@@ -21,10 +21,9 @@ export default {
   ageRating: null,
 
   /**
-   * Operator details printed in section 1 of the terms. Taiwan's online-game contract rules ask for all of them. Empty
-   * fields are listed on the page as "to be published before purchases open", so fill them in before that day.
+   * Operator details printed in section 1 of the terms. Empty fields are left out of the page.
    */
-  operator: { name: 'Codegi Studio', representative: '', phone: '', address: '', taxId: '' },
+  operator: { name: 'Codegi Studio', form: { zh: '個人工作室，非公司組織', en: 'One-person studio, not a company' }, representative: '', phone: '', address: '', taxId: '' },
 
   /** Lowest system versions of the current app build (Expo SDK 58: Expo.podspec and libs.versions.toml). */
   requirements: { ios: '16.4', android: '7.0' },

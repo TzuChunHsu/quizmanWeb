@@ -57,4 +57,4 @@ those change. Chest odds must equal `rewards.classicV2` in the published release
 
 The paths `/r/*`, `/f/*` and `/.well-known/*` are left unused so the app's invite links could move to this domain.
 
-The terms follow 網路連線遊戲服務定型化契約應記載及不得記載事項 (https://law.moda.gov.tw/LawContent.aspx?id=GL000018). The legal pages are drafts for the owner to review, not legal advice.
+When editing the terms, check 網路連線遊戲服務定型化契約應記載及不得記載事項 (https://law.moda.gov.tw/LawContent.aspx?id=GL000018). The legal pages are drafts for the owner to review, not legal advice.
