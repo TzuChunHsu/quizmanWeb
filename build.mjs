@@ -115,7 +115,7 @@ function structured(l, slug, meta) {
   if (slug === 'index') {
     const live = Object.values(cfg.stores).map((s) => s.url).filter(Boolean);
     out.push({
-      '@context': 'https://schema.org', '@type': ['VideoGame', 'MobileApplication'], name: '考考你 QuizMan', alternateName: ['QuizMan', '考考你'],
+      '@context': 'https://schema.org', '@type': ['VideoGame', 'MobileApplication'], name: '考考你 QuizMan', alternateName: ['QuizMan', '考考你'], slogan: cfg.slogan[l],
       description: meta.description, url: cfg.origin + '/', image: `${cfg.origin}/assets/og-image.jpg`, genre: ['Trivia', 'Quiz'], gamePlatform: ['iOS', 'Android'],
       operatingSystem: 'iOS, Android', applicationCategory: 'GameApplication', inLanguage: 'zh-Hant', playMode: ['SinglePlayer', 'MultiPlayer'],
       author: { '@type': 'Organization', name: 'Codegi Studio', url: 'https://codegi.org/' },
@@ -201,7 +201,7 @@ ${body}
 </main>
 <footer class="end"><div class="wrap">
 <div class="cols">
-<div class="who"><img src="/assets/brand/icon-192.png" alt="" width="64" height="64" loading="lazy"><p>${t.site}<br><a href="https://codegi.org/${l === 'en' ? 'en/' : ''}">${t.by}</a></p></div>
+<div class="who"><img src="/assets/brand/icon-192.png" alt="" width="64" height="64" loading="lazy"><p>${t.site}<br><span class="slogan">${cfg.slogan[l]}</span><br><a href="https://codegi.org/${l === 'en' ? 'en/' : ''}">${t.by}</a></p></div>
 ${t.foot.map(([h, links]) => `<div><h2>${h}</h2><ul>${links.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>`).join('\n')}
 </div>
 <p class="fine">${t.warn}</p>

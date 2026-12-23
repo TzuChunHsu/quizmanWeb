@@ -1,7 +1,7 @@
 {
   "name": "考考你 QuizMan",
   "short_name": "考考你",
-  "description": "知識問答對戰遊戲",
+  "description": "讓我考考你，知識問答對戰遊戲",
   "lang": "zh-Hant",
   "start_url": "/",
   "display": "browser",

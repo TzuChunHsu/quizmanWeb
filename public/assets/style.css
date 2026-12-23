@@ -259,6 +259,7 @@ tbody th { font-weight: 700; min-width: 7em; }
 .who { display: flex; gap: 16px; align-items: flex-start; }
 .who img { border-radius: 15px; }
 .who a { color: var(--soft); }
+.end .slogan { font-family: var(--display); color: var(--gold); }
 .end h2 { font-size: 18px; color: var(--gold); margin-bottom: 8px; }
 .end ul { list-style: none; margin: 0; padding: 0; }
 .end li a { display: inline-block; padding: 3px 0; color: var(--soft); text-decoration: none; }

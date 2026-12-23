@@ -2,6 +2,8 @@
  * Everything you are likely to change after launch lives here. Edit, commit, push: Cloudflare Pages rebuilds the site.
  */
 export default {
+  /** The game's slogan: footer of every page and the search data. The home page headline and title carry it too. */
+  slogan: { zh: '讓我考考你', en: 'Let me quiz you' },
   origin: 'https://quizman.codegi.org',
 
   /**
