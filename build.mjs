@@ -97,12 +97,11 @@ const facts = {
     [zhen(l, '付費汪鑽', 'Paid gems'), zhen(l, '參考價', 'Reference price'), zhen(l, '第一次購買加贈', 'First-purchase bonus')],
     cfg.gems.map(([g, twd, b]) => [n(g), `NT$${n(twd)}`, n(b)])),
   odds: (l) => table(
-    [zhen(l, '寶箱', 'Chest'), zhen(l, '通過關卡', 'Levels cleared'), zhen(l, '普通', 'Common'), zhen(l, '稀有', 'Rare'), zhen(l, '史詩', 'Epic'), zhen(l, '沒有外觀', 'No cosmetic')],
-    cfg.odds.map(([from, zh, en, c, r, e], i) => {
-      const next = cfg.odds[i + 1]?.[0];
-      const last = next ? next - 3 : from;
-      return [zhen(l, zh, en), last > from ? zhen(l, `${from} 到 ${last} 關`, `${from} to ${last}`) : zhen(l, `${from} 關`, `${from}`), `${c}%`, `${r}%`, `${e}%`, `${+(100 - c - r - e).toFixed(2)}%`];
-    })),
+    [zhen(l, '柯基幣', 'Corgi coins'), zhen(l, '機率', 'Chance')],
+    [...cfg.odds, [1, 100 - cfg.odds.reduce((sum, [, pct]) => sum + pct, 0)]].map(([times, pct]) => [
+      `${n(times * cfg.dailyChestCoins)}${times > 1 ? zhen(l, `（${times} 倍）`, ` (×${times})`) : ''}`,
+      `${pct}%`,
+    ])),
 };
 
 const pagePath = (l, slug) => T[l].base + (slug === 'index' ? '' : `${slug}/`);

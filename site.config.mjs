@@ -50,15 +50,9 @@ export default {
   /** [gems, NT$, bonus on the first purchase] */
   gems: [[100, 33, 100], [330, 100, 330], [600, 170, 600], [1250, 330, 1250], [2700, 670, 1350], [7200, 1690, 2200], [15000, 3290, 3000]],
 
-  /**
-   * Survival chest odds: [first level, 中文, English, common %, rare %, epic %]. Copied from
-   * infra/directus/classic-v2.example.json. They must equal rewards.classicV2 in the published release.
-   */
-  odds: [
-    [3, '木製', 'Wood', 1.5, 0.1, 0], [6, '白銀', 'Silver', 2, 0.3, 0], [9, '黃金', 'Gold', 3, 0.6, 0.1], [12, '藍寶石', 'Sapphire', 4, 1, 0.2],
-    [18, '紫晶', 'Amethyst', 5, 1.5, 0.3], [24, '紅寶石', 'Ruby', 6, 2, 0.5], [30, '鑽石', 'Diamond', 7, 3, 1], [42, '皇家', 'Royal', 8, 4, 1.5],
-    [51, '傳說', 'Legendary', 10, 5, 2], [60, '王者', 'King', 12, 10, 5],
-  ],
+  /** Daily chest: [times the coins are multiplied, percent]. They must equal missions.dailyChestLuck in the published release. */
+  odds: [[5, 5], [2, 25]],
+  dailyChestCoins: 100,
 
   /** Newest first. `href` is optional. */
   news: [
@@ -70,7 +64,7 @@ export default {
   ],
 
   /** "Last updated" date printed on the legal pages. Change it whenever their text changes. */
-  legalUpdated: '2026-12-23',
+  legalUpdated: '2026-12-30',
 
   email: 'hello@codegi.org',
 };
