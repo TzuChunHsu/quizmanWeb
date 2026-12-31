@@ -20,12 +20,12 @@ export default {
    * Taiwan game rating (遊戲軟體分級), shown next to the store buttons once filled in.
    * Example: { zh: '普遍級', en: 'Taiwan rating: General (0+)', image: '/assets/store/rating.webp' }
    */
-  ageRating: null,
+  ageRating: { zh: '普遍級，任何年齡皆可使用', en: 'Taiwan rating: General, suitable for all ages' },
 
   /**
    * Operator details printed in section 1 of the terms. Empty fields are left out of the page.
    */
-  operator: { name: 'Codegi Studio', form: { zh: '個人工作室，非公司組織', en: 'One-person studio, not a company' }, representative: '', phone: '', address: '', taxId: '' },
+  operator: { name: 'Codegi Studio', form: { zh: '個人工作室，非公司組織', en: 'One-person studio, not a company' }, representative: '', phone: '', address: '', taxId: { zh: '不適用（自然人營運）', en: 'Not applicable (run by an individual)' } },
 
   /** Lowest system versions of the current app build (Expo SDK 58: Expo.podspec and libs.versions.toml). */
   requirements: { ios: '16.4', android: '7.0' },
@@ -64,7 +64,7 @@ export default {
   ],
 
   /** "Last updated" date printed on the legal pages. Change it whenever their text changes. */
-  legalUpdated: '2026-12-30',
+  legalUpdated: '2026-12-31',
 
   email: 'hello@codegi.org',
 };
