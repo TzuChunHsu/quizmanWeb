@@ -258,6 +258,42 @@ tbody th { font-weight: 700; min-width: 7em; }
 .lost img { width: 240px; margin: 0 auto 10px; }
 .lost p { color: var(--soft); margin: 12px 0 28px; }
 
+/* redemption: a paper coupon with a stub, the host leaning over it */
+.gift { max-width: 760px; }
+.coupon { position: relative; padding-top: 112px; }
+.coupon .peek { position: absolute; top: 0; right: 9%; width: 136px; }
+.slip {
+  position: relative; padding: 38px 44px 30px; border-radius: 14px; background: var(--paper); color: var(--pen);
+  -webkit-mask: radial-gradient(circle 13px at 0 50%, #0000 98%, #000) 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 50%, #0000 98%, #000) 100% / 51% 100% no-repeat;
+  mask: radial-gradient(circle 13px at 0 50%, #0000 98%, #000) 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 50%, #0000 98%, #000) 100% / 51% 100% no-repeat;
+}
+.slip [hidden] { display: none; }
+.slip h2 { font-size: 30px; outline: none; }
+.slip h2 + p { margin-top: 6px; color: var(--pen-soft); }
+.ways { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+.slip .to { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-bottom: 20px; padding-right: 150px; overflow-wrap: anywhere; }
+.swap { padding: 8px 0; border: 0; background: none; color: #9a2e14; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.slip label { display: block; font: 400 20px/1.3 var(--display); }
+.slip input { width: 100%; margin: 8px 0 18px; padding: 12px 16px; border: 2px solid var(--pen); border-radius: 10px; background: #fff; color: var(--pen); font: 700 25px/1.4 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.slip :focus-visible { outline-color: var(--red); }
+.human { min-height: 65px; margin-bottom: 20px; }
+.slip .key:disabled { filter: saturate(.25); cursor: default; }
+.slip .key:disabled:active { transform: none; box-shadow: 0 5px 0 #a95a06; }
+.slip .say { margin-top: 14px; min-height: 1.75em; color: #a02d12; font-weight: 600; }
+.slip [data-view=busy] .say { color: var(--pen-soft); font-weight: 400; }
+.prize { display: flex; flex-wrap: wrap; gap: 12px 30px; list-style: none; margin: 18px 0; padding: 0; }
+.prize li { display: flex; align-items: center; gap: 6px; }
+.prize img { width: 56px; height: 56px; object-fit: contain; }
+.prize b { font: 400 30px/1 var(--display); }
+.slip h2 + label, .slip p + label { margin-top: 18px; }
+.slip input + .ways { margin-top: 4px; }
+.slip .ways + .swap { margin-top: 14px; }
+.slip #email { font-size: 20px; letter-spacing: 0; text-transform: none; }
+.slip #otp { letter-spacing: .3em; }
+.slip .key:disabled { min-width: 150px; }
+.slip [data-again] { margin-top: 22px; }
+.gift .help { margin-top: 52px; }
+
 /* footer */
 .end { background: #080e18; border-top: 1px solid var(--seam); padding: 52px 0 40px; font-size: 15.5px; }
 .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 34px; }
@@ -323,6 +359,12 @@ tbody th { font-weight: 700; min-width: 7em; }
   .mode > img { aspect-ratio: 16 / 10; object-position: 50% 26%; }
   .rules div, .before .rules div { grid-template-columns: 1fr; gap: 0; }
   .purse, .host { grid-template-columns: 1fr; gap: 24px; }
+  .coupon { padding-top: 92px; }
+  .coupon .peek { width: 112px; }
+  .slip { padding: 30px 26px 22px; }
+  .slip .key { width: 100%; }
+  .slip .to { padding-right: 0; }
+  .slip input { font-size: 21px; }
   .host img { width: 150px; }
   .toc ol { columns: 1; }
   .prose thead { display: none; }

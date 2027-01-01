@@ -1,0 +1,54 @@
+<!--
+title: Redeem a code: sign in and get the reward by in-game mail
+h1: Redeem a code
+description: Enter a QuizMan code on the official site and the reward goes to your in-game mailbox. Works for iPhone and Android players.
+-->
+<div class="wrap tail">
+<header class="pagehead"><h1>Redeem a code</h1><p class="lead">Enter your code and the reward goes to your in-game mailbox.</p></header>
+<div class="gift" id="redeem" {{redeemData}}>
+<div class="coupon">
+<img class="peek" src="/assets/art/corgi-peek.webp" alt="" width="384" height="384">
+<div class="slip">
+<noscript><p>This page needs JavaScript.</p></noscript>
+<section data-view="busy"><p class="say">Loading…</p></section>
+<section data-view="login" hidden>
+<h2>Sign in to your game account</h2>
+<p>Use the account you linked in the game.</p>
+<div class="ways"><button class="key" type="button" data-provider="google">Sign in with Google</button><button class="key slate" type="button" data-provider="apple">Sign in with Apple</button><button class="key slate" type="button" data-to-email>Sign in with email</button></div>
+</section>
+<form data-view="email" hidden novalidate>
+<h2>Sign in with email</h2>
+<label for="email">The email you linked in the game</label>
+<input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="redeem-say" required>
+<div class="ways"><button class="key" type="submit" data-send>Send a code</button><button class="key slate" type="button" data-to-login>Back</button></div>
+</form>
+<form data-view="otp" hidden novalidate>
+<h2>Enter the code</h2>
+<p>Sent to <strong data-sent></strong>. If it does not arrive, check your spam folder.</p>
+<label for="otp">6-digit code</label>
+<input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" aria-describedby="redeem-say" required>
+<div class="ways"><button class="key" type="submit">Sign in</button><button class="key slate" type="button" data-send>Send again</button></div>
+<button type="button" class="swap" data-to-email>Use another email</button>
+</form>
+<form data-view="form" hidden novalidate>
+<p class="to">For <strong data-name></strong><button type="button" class="swap" data-signout>Switch account</button></p>
+<label for="code">Code</label>
+<input id="code" name="code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="redeem-say" required>
+<div class="human"></div>
+<button class="key" type="submit">Redeem</button>
+</form>
+<section data-view="done" hidden>
+<h2 tabindex="-1">Sent to your in-game mailbox</h2>
+<p data-title></p>
+<ul class="prize"></ul>
+<p>Open the mailbox in the game and claim it.</p>
+<button class="key slate" type="button" data-again>Redeem another code</button>
+</section>
+<p class="say" id="redeem-say" role="alert"></p>
+</div></div>
+<div class="help"><h2>Not linked yet?</h2><div><ol>
+<li>Open the game and go to Settings, 綁定帳號 (link account).</li>
+<li>Link Google, Apple or an email address.</li>
+<li>Come back here and sign in with the same account.</li>
+</ol></div></div>
+</div></div>

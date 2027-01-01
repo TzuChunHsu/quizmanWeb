@@ -1,0 +1,54 @@
+<!--
+title: 兌換碼：登入遊戲帳號，獎勵寄到信箱
+h1: 領活動獎勵
+description: 在考考你 QuizMan 官網輸入兌換碼，獎勵會寄到你的遊戲信箱。iPhone 和 Android 玩家都能用。
+-->
+<div class="wrap tail">
+<header class="pagehead"><h1>領活動獎勵</h1><p class="lead">輸入兌換碼，獎勵會寄到你的遊戲信箱。</p></header>
+<div class="gift" id="redeem" {{redeemData}}>
+<div class="coupon">
+<img class="peek" src="/assets/art/corgi-peek.webp" alt="" width="384" height="384">
+<div class="slip">
+<noscript><p>這一頁需要開啟 JavaScript 才能使用。</p></noscript>
+<section data-view="busy"><p class="say">讀取中…</p></section>
+<section data-view="login" hidden>
+<h2>先登入遊戲帳號</h2>
+<p>用你在遊戲裡綁定的那一個。</p>
+<div class="ways"><button class="key" type="button" data-provider="google">用 Google 登入</button><button class="key slate" type="button" data-provider="apple">用 Apple 登入</button><button class="key slate" type="button" data-to-email>用 Email 登入</button></div>
+</section>
+<form data-view="email" hidden novalidate>
+<h2>用 Email 登入</h2>
+<label for="email">你在遊戲裡綁定的 Email</label>
+<input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="redeem-say" required>
+<div class="ways"><button class="key" type="submit" data-send>寄驗證碼</button><button class="key slate" type="button" data-to-login>返回</button></div>
+</form>
+<form data-view="otp" hidden novalidate>
+<h2>輸入驗證碼</h2>
+<p>已寄到 <strong data-sent></strong>。沒收到的話，看看垃圾郵件。</p>
+<label for="otp">6 位數驗證碼</label>
+<input id="otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" aria-describedby="redeem-say" required>
+<div class="ways"><button class="key" type="submit">登入</button><button class="key slate" type="button" data-send>重新寄送</button></div>
+<button type="button" class="swap" data-to-email>換一個 Email</button>
+</form>
+<form data-view="form" hidden novalidate>
+<p class="to">寄給 <strong data-name></strong><button type="button" class="swap" data-signout>換帳號</button></p>
+<label for="code">兌換碼</label>
+<input id="code" name="code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="redeem-say" required>
+<div class="human"></div>
+<button class="key" type="submit">兌換</button>
+</form>
+<section data-view="done" hidden>
+<h2 tabindex="-1">已寄到遊戲信箱</h2>
+<p data-title></p>
+<ul class="prize"></ul>
+<p>打開遊戲的信箱，按「領取」就會收到。</p>
+<button class="key slate" type="button" data-again>再輸入一組</button>
+</section>
+<p class="say" id="redeem-say" role="alert"></p>
+</div></div>
+<div class="help"><h2>還沒綁定帳號？</h2><div><ol>
+<li>打開遊戲，到「設定」的「綁定帳號」。</li>
+<li>綁定 Google、Apple 或 Email。</li>
+<li>回到這裡，用同一個帳號登入。</li>
+</ol></div></div>
+</div></div>

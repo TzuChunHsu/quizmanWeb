@@ -75,7 +75,8 @@ paper: yes
 <p>Connections are encrypted, backups are encrypted and back-office access is restricted. No system is perfectly safe. If an incident affects you, we notify you as the law requires.</p>
 
 <h2 id="website">12. This website</h2>
-<p>quizman.codegi.org has no accounts, forms, ads or analytics and sets no cookies. The questions on the home page run in your browser and your answers are not sent anywhere. Cloudflare hosts the site and may process connection data such as IP addresses for security and operation.</p>
+{{^redeem}}<p>quizman.codegi.org has no accounts, forms, ads or analytics and sets no cookies. {{/redeem}}{{#redeem}}<p>quizman.codegi.org has no ads or analytics and sets no cookies. Only the <a href="/en/redeem/">redemption page</a> asks you to sign in to your game account: the sign-in stays in that tab and is gone when you close it. The code goes to the game server to be checked; the server does not keep the code itself, only which event you redeemed. The page uses Cloudflare Turnstile to check that a person is using it, which processes your IP address and browser details.</p>
+<p>{{/redeem}}The questions on the home page run in your browser and your answers are not sent anywhere. Cloudflare hosts the site and may process connection data such as IP addresses for security and operation.</p>
 
 <h2 id="changes">13. Updates</h2>
 <p>We update the date above when the text changes. If what we collect or why changes in a significant way, we announce it in the game and ask for consent again where required.</p>

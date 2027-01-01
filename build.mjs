@@ -25,13 +25,18 @@ for (const [name, store] of Object.entries(cfg.stores)) {
 const version = (p) => createHash('sha256').update(readFileSync(join(ROOT, 'public', p))).digest('hex').slice(0, 8);
 const asset = (p) => `${p}?v=${version(p)}`;
 
+/** Parts of pages that only make sense while the redemption page is open: {{#redeem}}…{{/redeem}}, or {{^redeem}} for while it is not. */
+const redeemOpen = cfg.redeem.turnstileSiteKey !== '';
+const whenRedeem = (html) => html.replace(/\{\{([#^])redeem\}\}([\s\S]*?)\{\{\/redeem\}\}/g, (_, sign, part) => ((sign === '#') === redeemOpen ? part : ''));
+const redeemLink = (l) => (redeemOpen ? [[l === 'zh' ? '/redeem/' : '/en/redeem/', l === 'zh' ? '兌換碼' : 'Redeem a code']] : []);
+
 const T = {
   zh: {
     lang: 'zh-Hant', locale: 'zh_TW', other: 'en_US', site: '考考你 QuizMan', base: '/', skip: '跳至主要內容', menu: '主要導覽',
     switchTo: 'English', switchLang: 'en', soon: '即將推出', get: { appStore: '從 App Store 下載', googlePlay: '從 Google Play 下載' }, storeName: { appStore: 'App Store', googlePlay: 'Google Play' },
     nav: [['/how-to-play/', '玩法'], ['/products/', '費用'], ['/faq/', '常見問題'], ['/support/', '客服']], cta: '下載遊戲',
     foot: [
-      ['遊戲', [['/', '首頁'], ['/how-to-play/', '玩法說明'], ['/faq/', '常見問題'], ['/support/', '客服與回報']]],
+      ['遊戲', [['/', '首頁'], ['/how-to-play/', '玩法說明'], ...redeemLink('zh'), ['/faq/', '常見問題'], ['/support/', '客服與回報']]],
       ['條款', [['/terms/', '使用條款'], ['/terms/#disclaimer', '免責聲明'], ['/privacy/', '隱私權政策'], ['/products/', '商品、費用與機率'], ['/licenses/', '授權聲明'], ['https://codegi.org/account-deletion/', '刪除帳號與資料']]],
       ['Codegi Studio', [['https://codegi.org/', '工作室官網'], ['https://codegi.org/games/', '其他遊戲'], [`mailto:${cfg.email}`, cfg.email]]],
     ],
@@ -44,7 +49,7 @@ const T = {
     switchTo: '繁體中文', switchLang: 'zh-Hant', soon: 'Coming soon', get: { appStore: 'Download on the App Store', googlePlay: 'Get it on Google Play' }, storeName: { appStore: 'App Store', googlePlay: 'Google Play' },
     nav: [['/en/how-to-play/', 'How to play'], ['/en/products/', 'Prices'], ['/en/faq/', 'FAQ'], ['/en/support/', 'Support']], cta: 'Get the app',
     foot: [
-      ['Game', [['/en/', 'Home'], ['/en/how-to-play/', 'How to play'], ['/en/faq/', 'FAQ'], ['/en/support/', 'Support']]],
+      ['Game', [['/en/', 'Home'], ['/en/how-to-play/', 'How to play'], ...redeemLink('en'), ['/en/faq/', 'FAQ'], ['/en/support/', 'Support']]],
       ['Legal', [['/en/terms/', 'Terms of use'], ['/en/terms/#disclaimer', 'Disclaimer'], ['/en/privacy/', 'Privacy policy'], ['/en/products/', 'Products, prices and odds'], ['/en/licenses/', 'Licences'], ['https://codegi.org/en/account-deletion/', 'Delete account and data']]],
       ['Codegi Studio', [['https://codegi.org/en/', 'Studio site'], ['https://codegi.org/en/games/', 'Other games'], [`mailto:${cfg.email}`, cfg.email]]],
     ],
@@ -135,7 +140,8 @@ function render(l, slug, src) {
   const meta = Object.fromEntries(m[1].split('\n').map((x) => [x.slice(0, x.indexOf(':')), x.slice(x.indexOf(':') + 1).trim()]));
   const t = T[l];
   l0 = l;
-  let body = src.slice(m[0].length)
+  let body = whenRedeem(src.slice(m[0].length))
+    .replaceAll('{{redeemData}}', `data-api="${esc(cfg.redeem.api)}" data-auth="${esc(cfg.redeem.auth)}" data-auth-key="${esc(cfg.redeem.authKey)}" data-site-key="${esc(cfg.redeem.turnstileSiteKey)}"`)
     .replaceAll('{{stores}}', stores(l)).replaceAll('{{news}}', news(l)).replaceAll('{{operator}}', operator(l))
     .replace(/\{\{(rating|sales|minIos|minAndroid|packs|gems|odds)\}\}/g, (_, k) => facts[k](l))
     .replaceAll('{{updated}}', `${t.updated}${l === 'zh' ? '：' : ': '}${cfg.legalUpdated}`);
@@ -187,7 +193,7 @@ ${alternates(slug).map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="
 <link rel="preload" href="/assets/fonts/quizman-round.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('/assets/style.css')}">
 ${is404 ? '' : structured(l, slug, meta)}
-${slug === 'index' ? `<script src="${asset('/assets/quiz.js')}" defer></script>` : ''}
+${slug === 'index' ? `<script src="${asset('/assets/quiz.js')}" defer></script>` : ''}${slug === 'redeem' ? `<script src="${asset('/assets/redeem.js')}" defer></script>` : ''}
 </head>
 <body class="${slug === 'index' ? 'home' : 'inner'}">
 <a class="skip" href="#main">${t.skip}</a>
@@ -218,7 +224,7 @@ const lastmod = JSON.parse(read('src/lastmod.json'));
 
 rmSync(OUT, { recursive: true, force: true });
 cpSync(join(ROOT, 'public'), OUT, { recursive: true });
-const slugs = readdirSync(join(ROOT, 'src/pages/zh')).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
+const slugs = readdirSync(join(ROOT, 'src/pages/zh')).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)).filter((s) => s !== 'redeem' || redeemOpen);
 for (const l of LANGS)
   for (const slug of slugs) {
     const html = render(l, slug, read(`src/pages/${l}/${slug}.html`));
@@ -228,7 +234,7 @@ for (const l of LANGS)
     writeFileSync(join(dir, 'index.html'), html);
   }
 
-const order = ['index', 'how-to-play', 'products', 'faq', 'support', 'terms', 'privacy', 'licenses'];
+const order = ['index', 'how-to-play', ...(redeemOpen ? ['redeem'] : []), 'products', 'faq', 'support', 'terms', 'privacy', 'licenses'];
 for (const s of slugs) if (s !== '404' && (!order.includes(s) || !lastmod[s])) throw new Error(`Add "${s}" to the sitemap order and src/lastmod.json`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -258,12 +264,12 @@ console.log(`Built ${htmlFiles.length} pages into dist/`);
 
 if (process.argv.includes('--serve')) {
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json' };
-  const csp = /Content-Security-Policy: (.+)/.exec(read('public/_headers'))[1];
+  const [csp, redeemCsp] = [...read('public/_headers').matchAll(/^  Content-Security-Policy: (.+)/gm)].map((m) => m[1]);
   createServer((req, res) => {
     let p = join(OUT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
     if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
     const ok = p.startsWith(OUT) && existsSync(p);
-    res.writeHead(ok ? 200 : 404, { 'Content-Type': types[extname(ok ? p : '404.html')] ?? 'application/octet-stream', 'Content-Security-Policy': csp });
+    res.writeHead(ok ? 200 : 404, { 'Content-Type': types[extname(ok ? p : '404.html')] ?? 'application/octet-stream', 'Content-Security-Policy': /\/redeem\//.test(req.url) ? redeemCsp : csp });
     res.end(readFileSync(ok ? p : join(OUT, '404.html')));
   }).listen(8000, () => console.log('http://localhost:8000'));
 }

@@ -31,6 +31,7 @@ Leave the Root directory field empty. Every push to `main` rebuilds the site. Th
 | Operator details in the terms | `operator` in `site.config.mjs` |
 | News on the home page | `news` in `site.config.mjs` |
 | Text | `src/pages/zh/*.html` and the same file under `src/pages/en/` |
+| Redemption page `/redeem/` (hidden while the site key is empty) | `redeem` in `site.config.mjs`; the hosts are also in `public/_headers`. Steps: `docs/REDEMPTION.md` in `quizman` |
 | Date on the legal pages | `legalUpdated` in `site.config.mjs` |
 | `lastmod` in the sitemap | `src/lastmod.json`, only when a page really changes |
 | Pictures | `public/assets/` (all art comes from the QuizMan app) |
@@ -42,7 +43,9 @@ turns on the Safari app banner. Download the official badges from Apple and Goog
 A new page needs both language files, an entry in `order` in `build.mjs` and a date in `src/lastmod.json`.
 
 New characters in headings: rebuild the font with `tools/build_font.py` (instructions inside). Without that they show in
-the system font.
+the system font. Set `redeem.turnstileSiteKey` to any text while rebuilding, or the redemption page's characters are left out.
+
+Text between `{{#redeem}}` and `{{/redeem}}` shows only while the redemption page is open, `{{^redeem}}` only while it is not.
 
 ## Search
 

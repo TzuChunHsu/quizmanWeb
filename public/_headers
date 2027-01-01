@@ -5,6 +5,15 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
 
+# The redemption page talks to the game server and the sign-in service, and shows Cloudflare's human check.
+/redeem/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; font-src 'self'; connect-src https://quizman-api.xuzijun0201.workers.dev https://ooaamvfpxflwybwmippj.supabase.co; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+
+/en/redeem/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; font-src 'self'; connect-src https://quizman-api.xuzijun0201.workers.dev https://ooaamvfpxflwybwmippj.supabase.co; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+
 /assets/*
   Cache-Control: public, max-age=604800
 

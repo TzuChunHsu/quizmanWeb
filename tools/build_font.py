@@ -21,7 +21,7 @@ OUT = ROOT / "public/assets/fonts/quizman-round.woff2"
 FAMILY = "QuizMan Round"
 BASE = "".join(map(chr, range(0x20, 0x7F))) + "，。、！？：；「」『』（）〈〉《》…・＋－×◯✕’“”"
 # elements that style.css sets in the display face
-TAGS = r"<(h1|h2|h3|dt|summary|thead|button|b)\b[^>]*>(.*?)</\1>"
+TAGS = r"<(h1|h2|h3|dt|summary|thead|button|b|label)\b[^>]*>(.*?)</\1>"
 CLASSED = r'class="(?:key|q-)[^"]*"[^>]*>(.*?)</(?:a|span|p|button)>'
 
 
@@ -32,7 +32,8 @@ def main(src: str) -> None:
         found = [m[1] for m in re.findall(TAGS, html, re.S)] + re.findall(CLASSED, html, re.S)
         text.update(re.sub(r"<[^>]+>", "", " ".join(found)))
         text.update("".join(re.findall(r"<ol class=\"climb\">.*?</ol>", html, re.S)))
-    text.update((ROOT / "public/assets/quiz.js").read_text("utf-8"))
+    for script in ("quiz.js", "redeem.js"):
+        text.update((ROOT / "public/assets" / script).read_text("utf-8"))
     options = subset.Options()
     options.flavor = "woff2"
     options.name_IDs = ["*"]

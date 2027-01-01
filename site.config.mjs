@@ -27,6 +27,18 @@ export default {
    */
   operator: { name: 'Codegi Studio', form: { zh: '個人工作室，非公司組織', en: 'One-person studio, not a company' }, representative: '', phone: '', address: '', taxId: { zh: '不適用（自然人營運）', en: 'Not applicable (run by an individual)' } },
 
+  /**
+   * The redemption page (/redeem/). While `turnstileSiteKey` is empty the page is not built and nothing links to it.
+   * Steps and the matching secret: docs/REDEMPTION.md in the quizman repository. None of these values is secret; the
+   * hosts also have to be in the /redeem/ rules of public/_headers.
+   */
+  redeem: {
+    turnstileSiteKey: '',
+    api: 'https://quizman-api.xuzijun0201.workers.dev',
+    auth: 'https://ooaamvfpxflwybwmippj.supabase.co',
+    authKey: 'sb_publishable_Cch6KN_VlSUuFQgYLJ-2UQ_iW6tVCAE',
+  },
+
   /** Lowest system versions of the current app build (Expo SDK 58: Expo.podspec and libs.versions.toml). */
   requirements: { ios: '16.4', android: '7.0' },
 
