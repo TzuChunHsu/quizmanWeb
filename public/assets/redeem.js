@@ -1,6 +1,6 @@
 /**
  * The redemption page. It signs the visitor in to the game's own account (Supabase Auth: Google or Apple with PKCE,
- * or a code by email), and hands the code to the
+ * or a 6-digit code by email), and hands the code to the
  * game server, which decides everything. The code is never stored here, and the sign-in is forgotten with the tab.
  */
 (() => {
@@ -96,7 +96,7 @@
     ev.preventDefault();
     const b = ev.target.querySelector('[type=submit]'), digits = otp.value.normalize('NFKC').replace(/\D/g, '');
     if (b.disabled) return;
-    if (digits.length !== 6 && digits.length !== 8) { say.textContent = T.badOtp; otp.focus(); return; }
+    if (digits.length !== 6) { say.textContent = T.badOtp; otp.focus(); return; }
     b.disabled = true;
     say.textContent = '';
     try {
